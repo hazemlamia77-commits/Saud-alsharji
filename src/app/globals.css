@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette — refined from the Saud Alsharji Bureau logo */
+  --color-charcoal: #24252b;
+  --color-ink: #17181c;
+  --color-ink-2: #1e1f25;
+  --color-ink-3: #2a2b32;
+  --color-grey: #77777a;
+  --color-grey-2: #9b9ba0;
+  --color-brand: #d92735;
+  --color-ivory: #f3efe8;
+  --color-sand: #e7e0d4;
+  --color-brass: #c8a45d;
+
+  --font-sans: "Inter Variable", "IBM Plex Sans Arabic", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-display: "Archivo Variable", "IBM Plex Sans Arabic", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "IBM Plex Sans Arabic", ui-serif, Georgia,
+    serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4 {
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+/* ——— Utilities ——— */
+
+.grain {
+  position: relative;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hairline-brass {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    rgba(200, 164, 93, 0.65),
+    transparent
+  );
+}
+
+/* Architectural grid overlay */
+.blueprint-grid {
+  background-image: linear-gradient(
+      rgba(200, 164, 93, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(200, 164, 93, 0.08) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Marquee */
+@keyframes sab-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sab-marquee 38s linear infinite;
+}
+
+.marquee-track-reverse {
+  animation-direction: reverse;
+}
+
+/* Scroll cue */
+@keyframes sab-scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.scroll-cue-line {
+  animation: sab-scroll-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3b42;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-grey);
+}
+
+/* Lightbox image */
+.lightbox-img {
+  filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.6));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .scroll-cue-line {
+    animation: none !important;
+  }
+}
